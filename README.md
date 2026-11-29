@@ -10,6 +10,8 @@
 
 _AI4L's purpose is to support informed discussion and not to provide medical advice, diagnosis, or treatment. See [Limitations](docs/Limitations.md)_
 
+This project is part of the Forever Healthy [Longevity AI Stack](https://forever-healthy.org/longevity-ai-stack/).
+
 # A Wonderful Opportunity
 
 Senolytics, NAD+ restoration, lipid replacement, decalcification, mTOR modulation, geroprotectors, peptides, … – the first generation of human rejuvenation therapies is available today. However, the field is still young, and information is often spotty. New therapies are emerging, and existing ones are updated or replaced.
