@@ -1,7 +1,7 @@
 ---
 name: check
 description: Project Verification & Consistency Checking
-version: 2.0.5
+version: 3.0.0
 ---
 
 # AI4L - Project Verification & Consistency Checking
@@ -25,13 +25,8 @@ Handles consistency checking for all major files in the repo, including version 
 - `CONTRIBUTING.md`
 
 - `prompts/ER.md`
-- `prompts/ER-LIB.md`
 - `prompts/PERSONA.md`
 
-- `.grok/rules/rules.md`
-
-- `docs/Using-Chat-UI.md`
-- `docs/Using-Claude-Desktop.md`
 - `docs/Using-CLI-Environments.md`
 - `docs/Lessons-Learned.md`
 - `docs/Limitations.md`

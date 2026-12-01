@@ -1,4 +1,4 @@
-![Version 2.0.5](https://img.shields.io/badge/Version-2.0.5-green.svg)
+![Version 3.0.0](https://img.shields.io/badge/Version-3.0.0-green.svg)
 [![Forever Healthy](https://img.shields.io/badge/(c)_2026-Forever_Healthy-573D7D.svg)](https://forever-healthy.org)
 
 
@@ -19,9 +19,14 @@ AI4L's audits are based on an extensive checklist of criteria, and a 100% pass r
 However, this does not necessarily mean that every claim in the document is medically correct or that there are no issues at all. The checklist may not cover every possible issue, and nuances or complexities in medical information may not be captured by it. Therefore, while a clean audit is a positive indicator, it does not guarantee that the document is free of errors or inaccuracies.
 
 
-### Tool availability and website access can affect audit quality
+### Access to sources can affect audit quality
 
-When relying on built-in tools of the models, such as web search or fetch, the quality of the reviews and audits can be affected by the availability of these tools and the accessibility of the websites they rely on. This can lead to variability in the quality of the audits and fixes.
+The Evidence MCP retrieves the papers, drug labels, trial records, and web pages an audit needs, but not every source can be reached. A paper behind a paywall is available as an abstract only; a claim that the abstract does not state is then reported as unverifiable instead of being checked. A page behind a bot wall may not load at all and is reported as such.
+
+
+### Claim verification depends on a decision model
+
+Each claim is checked against its source by a separate decision model. If none is configured, the audit skips the claim verification and says so. Where it runs, it is itself an AI judgment and can be wrong in both directions.
 
 
 ### Model quality varies significantly

@@ -25,13 +25,11 @@ body:
       description: Which environment were you running AI4L in?
       options:
         - Claude Code (CLI)
-        - Grok Build (CLI)
+        - Grok Build 2 (CLI)
         - OpenAI Codex (CLI)
         - Muse Code (CLI)
         - Google Antigravity (CLI)
         - OpenCode (CLI)
-        - Claude Desktop
-        - Web Chat UI (claude.ai, ChatGPT, etc.)
         - Other
     validations:
       required: true
@@ -48,8 +46,8 @@ body:
   - type: input
     id: command
     attributes:
-      label: Command or prompt
-      description: The exact `/er` command (CLI) or prompt text (Chat UI) you used.
+      label: Command
+      description: The exact `/er` command you used.
       placeholder: "/er full Tadalafil"
     validations:
       required: true
@@ -76,7 +74,7 @@ body:
       label: Steps to reproduce
       description: Minimal steps that reliably trigger the issue.
       placeholder: |
-        1. Start `sbx run claude` in the AI4L directory
+        1. Start `claude` in the AI4L directory
         2. Run `/er full <topic>`
         3. Observe ...
     validations:
@@ -97,8 +95,6 @@ body:
     attributes:
       label: Pre-flight checks
       options:
-        - label: I am running the CLI inside the recommended Docker sandbox (`sbx`).
-          required: false
         - label: I have verified the issue reproduces in a clean session (no prior conversation history).
           required: false
         - label: I have checked existing issues and discussions for duplicates.

@@ -1,7 +1,7 @@
 ---
 name: er
 description: AI4L - Main Skill for Evidence Review Creation and Auditing using @AGENTS
-version: 2.0.5
+version: 3.0.0
 ---
 
 # AI4L - Main Skill for Evidence Review Creation and Auditing using @AGENTS

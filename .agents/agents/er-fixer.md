@@ -37,7 +37,7 @@ tools:
 
 * An audit or a fix is derived from [evidence_review] and [er_prompt] — never from another review.
 
-* READ SCOPE covers local files only. Web search and the MCP research servers (d-pubmed, d-clinicaltrialsgov, d-browser, d-fetch, d-proxy-1, d-proxy-2, fh-library) are NOT restricted by it — use them as [er_prompt] requires.
+* READ SCOPE covers local files only. Web search and the MCP research server (evidence-mcp) are NOT restricted by it — use them as [er_prompt] requires.
 
 * Report `FIXER: evidence_review: [evidence_review]`
 

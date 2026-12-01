@@ -1,4 +1,4 @@
-![Version 2.0.5](https://img.shields.io/badge/Version-2.0.5-green.svg)
+![Version 3.0.0](https://img.shields.io/badge/Version-3.0.0-green.svg)
 ![License MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 [![Forever Healthy](https://img.shields.io/badge/(c)_2026-Forever_Healthy-573D7D.svg)](https://forever-healthy.org)
 
@@ -59,8 +59,6 @@ To maximize trustworthiness, quality, and utility of the generated reviews, we h
 
 **Self-Refinement** - The AI should be able to correct its mistakes by using the result of a self-audit.
 
-**Simplicity** - Ideally, our tool would be a single prompt that anyone could easily download and use. It should work with all major models so we can compare reviews, easily identify, and use the best AI at any time.
-
 
 ## A QA Centered Approach
 
@@ -80,7 +78,7 @@ To avoid this, we logically move our prompt to the very end of our product lifec
 
 ## Audit-Driven Prompting
 
-The ER prompt ([ER.md](prompts/ER.md)) "only" describes a very thorough QA audit process for an evidence review for a given topic, including all the hints and instructions one would also give to a human QA auditor. It does not, in any way, directly instruct an AI how to create a review.
+The ER prompt ([ER.md](prompts/ER.md)) "only" describes a very thorough QA audit process for an evidence review for a given topic, with 500+ checklist items, including all the hints and instructions one would also give to a human QA auditor. It does not, in any way, directly instruct an AI how to create a review.
 
 We use this "QA" prompt and task the AI with generating a review on a given topic that can pass an audit as described in the prompt. Leading frontier models understand this indirection and will try to generate a review that can pass the QA audit.
 
@@ -97,19 +95,44 @@ Combined with a zero-tolerance pass/fail approach, the process is repeated until
 We refer to this approach as "Audit-Driven Prompting".
 
 
+## Full Support of the Forever Healthy Evidence MCP
+
+Starting with version 3.0, AI4L takes full advantage of the [Forever Healthy Evidence MCP](https://github.com/forever-healthy/evidence-mcp) and its advanced features.
+
+We developed the MCP while building [evipedia.ai](https://evipedia.ai) and experiencing the pain points and shortcomings of existing solutions. It significantly speeds up creation and delivers way more accurate results.
+
+Using it, AI4L will automatically:
+
+- Build a local library of articles, while creating and auditing evidence reviews (PMID, DOI, DailyMed, NCT)
+- Cache all articles locally for fast access; full text is retrieved automatically when available
+- Verify every claim made in a review against those articles
+
+Results are documented during the audit:
+
+- All articles used by a review, including their library status, are listed in the audit trail
+- All claims and their verification are listed in the audit trail
+
+And it makes full use of the re-engineered legacy tools:
+
+- Optimized access to PubMed, ClinicalTrials.gov & DailyMed
+- Optimized web fetch, automatically using a cascade of proxies, browser servers and API-based unlockers
+- Optimized web search featuring parallel queries across multiple providers
+
+All function results are locally cached whenever possible, deliver agent-optimized content, and are optimized for token efficiency and context preservation, often saving up to 98% of token volume vs. the standard tools and reducing response time to milliseconds.
+
+
 ## Getting Started
 
-There are two general modes of using AI4L, each with its own advantages:
+AI4L is designed to be used with all leading CLI environments and their models:
 
-**Basic Mode**: best for quick exploration and testing
+* Claude Code
+* Grok Build 2 (experimental)
+* Codex
+* Muse Code
+* Antigravity
+* OpenCode
 
-* [Using a Web-Based Chat UI](docs/Using-Chat-UI.md)
-* [Using Claude Desktop](docs/Using-Claude-Desktop.md) — needs [Node.js](https://nodejs.org) and [uv](https://docs.astral.sh/uv/) installed locally for the MCP servers
-
-**Workflow Mode**: best for repeatability, automated workflows, and higher audit quality
-
-* [Using CLI Environments](docs/Using-CLI-Environments.md)
-
+See: [Using CLI Environments](docs/Using-CLI-Environments.md)
 
 ## What to expect from AI4L
 
@@ -122,5 +145,5 @@ Here are some [examples of evidence reviews and audits](docs/Examples.md) create
 ## Further Reading
 
 * [Limitations of AI4L](docs/Limitations.md) - What AI4L cannot do, and what to be cautious about
-* [Lessons Learned](docs/Lessons-Learned.md)- Our general findings working with models
+* [Lessons Learned](docs/Lessons-Learned.md) - Our general findings working with models
 * [Contributing to AI4L](CONTRIBUTING.md) - How to improve the ER prompt

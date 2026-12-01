@@ -1,5 +1,17 @@
 # AI4L - Change Log
 
+### v3.0.0 — 2026-12-01
+
+* **Support for Evidence MCP** AI4L now takes full advantage of the [Forever Healthy Evidence MCP](https://github.com/forever-healthy/evidence-mcp) and its advanced features. It significantly speeds up creation and delivers way more accurate results.
+
+* **Focus on CLIs** Dropped support for chat interfaces, Claude Desktop and non-MCP setups. Focus is now on the CLIs for seamless operation and better MCP integration
+
+* **Grok Build 2 (experimental)** The new, unified Grok CLI (2.x) replaces Grok Build 1.x as a supported environment, with its own model-free agents in `.grok/agents/`. It calls the agents natively, so the `.grok/rules` translation layer is gone. Grok Build 2 runs every sub-agent in the background, so a session shows little activity while an agent works
+
+* **Muse Code** runs the agents through its built-in sub-agent with the agent texts from `.codex/agents/`; current Muse versions reject Antigravity's tool list in the shared `.agents/agents/` files
+
+* **Antigravity** The permission template no longer carries a file rule (a relative path broke Antigravity's terminal sandbox), and every `/er` command starts with a reminder to merge the template. Known bug in Antigravity: its sub-agents are not told their model, so a review created there names its model `Unknown`
+
 
 ### v2.0.5 — 2026-11-08
 
@@ -83,8 +95,6 @@ The AI4L prompt was reviewed against multiple leading frontier models (Opus 5.5,
 * **Google Antigravity:** (`agy`), with the agents and MCP servers configured as the `ai4l` plugin in `.agents/plugins/ai4l/` and the skills registered in `.agents/skills.json`. Its permissions live only in the global settings, so merge the provided template once — see [Using CLI Environments](docs/Using-CLI-Environments.md#antigravity-setup)
 
 * **OpenCode 2:** (`opencode`), with its own installer; the agents run as subagents and web search works out of the box — see [Using CLI Environments](docs/Using-CLI-Environments.md#opencode-setup)
-
-* **Cursor:** the MCP servers come from `.cursor/mcp.json` (a link to `.mcp.json`), and the agents run as Cursor subagents from `.cursor/agents/`, model-free so they inherit the session's model
 
 
 #### Updated Environments

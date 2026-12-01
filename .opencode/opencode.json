@@ -4,84 +4,12 @@
     "provider": "random"
   },
   "mcp": {
-    "d-clinicaltrialsgov": {
+    "evidence-mcp": {
       "type": "local",
       "command": [
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network=host",
-        "-e",
-        "MCP_TRANSPORT_TYPE=stdio",
-        "-e",
-        "MCP_LOG_LEVEL=info",
-        "ghcr.io/cyanheads/clinicaltrialsgov-mcp-server:latest"
-      ],
-      "enabled": true
-    },
-    "d-pubmed": {
-      "type": "local",
-      "command": [
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--network=host",
-        "-e",
-        "MCP_TRANSPORT_TYPE=stdio",
-        "-e",
-        "MCP_LOG_LEVEL=info",
-        "--env-file",
-        ".env",
-        "ghcr.io/cyanheads/pubmed-mcp-server:latest"
-      ],
-      "enabled": true
-    },
-    "d-fetch": {
-      "type": "local",
-      "command": [
-        "docker",
-        "run",
-        "-i",
-        "--rm",
-        "mcp/fetch",
-        "--ignore-robots-txt",
-        "--user-agent=Chrome/145.0.7632.160"
-      ],
-      "enabled": true
-    },
-    "d-browser": {
-      "type": "local",
-      "command": [
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--init",
-        "--shm-size=2gb",
-        "--cap-add=SYS_ADMIN",
-        "-e",
-        "HEADLESS=true",
-        "mcr.microsoft.com/playwright/mcp:latest"
-      ],
-      "enabled": true
-    },
-    "d-proxy-1": {
-      "type": "local",
-      "command": [
-        "docker",
-        "run",
-        "--rm",
-        "-i",
-        "--env-file",
-        ".env",
-        "-e",
-        "GROUPS=browser",
-        "node:22-alpine",
-        "sh",
-        "-c",
-        "API_TOKEN=$BRIGHTDATA_API_TOKEN exec npx -y @brightdata/mcp"
+        "npx",
+        "-y",
+        "evidence-mcp@latest"
       ],
       "enabled": true
     }
