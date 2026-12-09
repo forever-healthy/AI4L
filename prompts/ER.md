@@ -1,4 +1,4 @@
-![Version 3.0.0](https://img.shields.io/badge/Version-3.0.0-green.svg)
+![Version 3.0.1](https://img.shields.io/badge/Version-3.0.1-green.svg)
 [![Forever Healthy](https://img.shields.io/badge/(c)_2026-Forever_Healthy-573D7D.svg)](https://forever-healthy.org)
 
 # AI4L Quality Assurance Guideline for Evidence Reviews
@@ -18,7 +18,7 @@ It not only allows an auditor to evaluate the quality of an ER but also guides a
 
 ## Globals
 
-* Set [total_items] to 514 (which is the number of all checklist items)
+* Set [total_items] to 513 (which is the number of all checklist items)
 
 * Set [review_filename] to the filename of the review to be audited
 * Set [review_canonical_topic] to the canonical_topic as stated in the frontmatter of the review to be audited
@@ -233,7 +233,7 @@ To avoid hallucinations and calculation errors, break down the audit process int
 
   - `ID`: the library ID exactly as passed to `fh_library_add` (`<type>:<value>`), as link text, linked to the URL it was taken from (e.g. `[pmid:<PMID>](https://pubmed.ncbi.nlm.nih.gov/<PMID>/)`)
 
-  - `Citable`: 🟢 if `citable` is true, 🔴 if it is false (the source is retracted, a correction changed its data, or it holds nothing to read: no abstract and no full text)
+  - `Citable`: 🟢 if `citable` is true, 🔴 if it is false (the source is retracted, or it holds nothing to read: no abstract and no full text)
 
   - `Abstract`: 🟢 if `has_abstract` is true, 🔴 if it is false (a title-only record: letter, editorial, old paper, or a `doi:` paper with no abstract at Crossref or OpenAlex); `N/A` for a source that is not a paper (a drug label or a trial record), which has no abstract
 
@@ -284,7 +284,7 @@ To avoid hallucinations and calculation errors, break down the audit process int
     - `unverifiable` → 🟡 (only the article's abstract is in the library and it does not state the claim; the full text may)
     - `error` → leave `Result` empty
 
-  - `Comment`: the returned `score` rounded to two decimals and the returned `basis` (e.g. `0.77 abstract`); the returned `reason` verbatim when it is not null (a title-only `not_supported`, or `unverifiable`), followed by the score and basis when the score is not null; for `error` the returned `error` text verbatim. Append `superseded` when the returned `superseded` is true (the claim states a figure an erratum of the source has replaced). Add nothing of your own
+  - `Comment`: the returned `score` rounded to two decimals and the returned `basis` (e.g. `0.77 abstract`); the returned `reason` verbatim when it is not null (a title-only `not_supported`, or `unverifiable`), followed by the score and basis when the score is not null; for `error` the returned `error` text verbatim. Append `corrected` when the returned `corrections` is greater than 0 (the claim was judged against the source as corrected: a figure a correction replaced no longer passes). Add nothing of your own
 
 * This table records what the sources say; it is not a checklist and its 🟢 and 🔴 are never counted in step 6
 
@@ -1430,20 +1430,19 @@ Verified using [verify_model] via [Evidence MCP](https://github.com/forever-heal
 
 ## 31. Claim Verification
 
-`This section scores the ## Claim Verification table of step 4 and the label and trial rows of the ## Source Library table of step 3. When [claim_check] is off (step 1), items 31.1–31.4 are N/A, their comment the [verify_error].`
+`This section scores the ## Claim Verification table of step 4 and the label and trial rows of the ## Source Library table of step 3. When [claim_check] is off (step 1), items 31.1–31.3 are N/A, their comment the [verify_error].`
 
 * 31.1 The `## Claim Verification` table has one row for every claim of the ER and every library source it is cited to, in document order, each with a `Result`
 * 31.2 No row of the `## Claim Verification` table has `Result` 🔴
-* 31.3 No row of the `## Claim Verification` table has `superseded` in its `Comment`
-* 31.4 Rows with `Result` 🟡 are named by their line numbers in the Comments column of this item; this item always passes
-* 31.5 Every cited drug label has a `## Source Library` row with `Full Text` 🟢 and no error; N/A if the ER cites no drug label
-* 31.6 Every cited trial record has a `## Source Library` row with `Full Text` 🟢 and no error; N/A if the ER cites no trial record
+* 31.3 Rows with `Result` 🟡 are named by their line numbers in the Comments column of this item; this item always passes
+* 31.4 Every cited drug label has a `## Source Library` row with `Full Text` 🟢 and no error; N/A if the ER cites no drug label
+* 31.5 Every cited trial record has a `## Source Library` row with `Full Text` 🟢 and no error; N/A if the ER cites no trial record
 
-`Each failing row of 31.2, 31.3, 31.5 or 31.6 is one ## Issues entry with its line number, the claim (or the label or NCT ID) and the source. Its fix follows from the row's Comment:`
+`Each failing row of 31.2, 31.4 or 31.5 is one ## Issues entry with its line number, the claim (or the label or NCT ID) and the source. Its fix follows from the row's Comment:`
 
 | Row's `Comment` contains        | Fix in the Issues entry                                                                                 |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `superseded`                    | Replace the figure with the corrected one (`fh_library_read` with section "Corrected"); citation stays  |
+| `corrected`                     | Read the corrections (`fh_library_read` with section "Corrections"): replace a figure a correction replaced with the corrected one, else correct the claim to what the source states; citation stays |
 | `no abstract and no full text`  | The source holds nothing to verify: cite another source for the claim                                   |
 | an error (label or trial row)   | The error as given                                                                                      |
 | anything else                   | Correct the claim to what the source states, or remove that source's citation                          |

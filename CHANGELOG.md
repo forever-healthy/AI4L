@@ -1,5 +1,12 @@
 # AI4L - Change Log
 
+### v3.0.1 — 2026-12-09
+
+* **Evidence MCP 1.3** The prompt follows the current Evidence MCP: a claim is verified against its source as corrected, so a figure that a correction replaced now fails the claim check directly. The `superseded` mark and its checklist item are gone (513 items instead of 514), and corrections are read from the section `Corrections`
+
+* **Source Library** A source is not citable only when it is retracted or holds nothing to read; a correction alone no longer makes it not citable
+
+
 ### v3.0.0 — 2026-12-01
 
 * **Support for Evidence MCP** AI4L now takes full advantage of the [Forever Healthy Evidence MCP](https://github.com/forever-healthy/evidence-mcp) and its advanced features. It significantly speeds up creation and delivers way more accurate results.

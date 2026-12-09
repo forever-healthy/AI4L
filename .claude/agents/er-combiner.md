@@ -2,7 +2,7 @@
 name: er-combiner
 description: AI4L - combine all _ER_QA.md files of an ER using bash (lossless)
 color: orange
-version: 3.0.0
+version: 3.0.1
 ---
 
 # AI4L - Bash Agent to Combine all _ER_QA.md files of an ER into a single file

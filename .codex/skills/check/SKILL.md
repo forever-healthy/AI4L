@@ -1,7 +1,7 @@
 ---
 name: check
 description: Project Verification & Consistency Checking
-version: 3.0.0
+version: 3.0.1
 ---
 
 # AI4L - Project Verification & Consistency Checking

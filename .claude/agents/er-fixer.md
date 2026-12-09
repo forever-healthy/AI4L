@@ -3,7 +3,7 @@ name: er-fixer
 description: AI4L - audit & fix ER
 model: opus
 color: green
-version: 3.0.0
+version: 3.0.1
 ---
 
 # AI4L - Agent to Audit & Fix Evidence Reviews according to ER.md

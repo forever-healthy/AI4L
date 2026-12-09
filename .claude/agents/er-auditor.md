@@ -3,7 +3,7 @@ name: er-auditor
 description: AI4L - audit ER
 model: opus
 color: red
-version: 3.0.0
+version: 3.0.1
 ---
 
 # AI4L - Agent to Audit Evidence Reviews according to ER.md

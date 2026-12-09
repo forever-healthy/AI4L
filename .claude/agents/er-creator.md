@@ -3,7 +3,7 @@ name: er-creator
 description: AI4L - create ER
 model: opus
 color: purple
-version: 3.0.0
+version: 3.0.1
 ---
 
 # AI4L - Agent to Create Evidence Reviews according to ER.md
